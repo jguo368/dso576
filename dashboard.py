@@ -566,15 +566,22 @@ def streamlit_main():
     age_sex['Age group'] = age_sex['Age group'].map(AGE_LABELS)
     age_sex['Sex'] = age_sex['Sex'].str.title()
     race['Race/ethnicity'] = race['Race/ethnicity'].map(RACE_LABELS)
+    demographic_chart_height = 320
     with demographic_columns[0]:
         st.markdown('#### Age and sex')
-        st.bar_chart(age_sex, x='Age group', y='Eligible count', color='Sex')
+        st.bar_chart(
+            age_sex, x='Age group', y='Eligible count', color='Sex',
+            height=demographic_chart_height,
+        )
         missing = age_sex.loc[age_sex['Eligible count'].isna()]
         if not missing.empty:
             st.caption('Unavailable: ' + ', '.join(missing['Age group'] + ' ' + missing['Sex']) + '.')
     with demographic_columns[1]:
         st.markdown('#### Race and ethnicity')
-        st.bar_chart(race, x='Race/ethnicity', y='Eligible count', horizontal=True)
+        st.bar_chart(
+            race, x='Race/ethnicity', y='Eligible count', horizontal=True,
+            height=demographic_chart_height,
+        )
         missing = race.loc[race['Eligible count'].isna(), 'Race/ethnicity']
         if not missing.empty:
             st.caption('Unavailable because one or more age groups are missing: ' + ', '.join(missing) + '.')
